@@ -1,0 +1,25 @@
+services:
+  avp_tracking_streamer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: avp_tracking_streamer:humble
+    container_name: avp_tracking_streamer
+    network_mode: host
+    privileged: true
+    environment:
+     - DISPLAY=${DISPLAY:-:0}
+     - XAUTHORITY=/tmp/.docker.xauth
+     - DOCKER=1
+     - QT_X11_NO_MITSHM=1
+     - SHELL
+     - AVP_IP=192.168.68.61
+    volumes:
+      - ${HOME}/code/human_ego_centriec_teleop/tracking_streamer_reporter:/workspace/tracking_streamer_reporter:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      - /var/run/dbus:/var/run/dbus
+      - /dev/shm:/dev/shm
+      - /dev:/dev:bind
+    tty: true
+    stdin_open: true
